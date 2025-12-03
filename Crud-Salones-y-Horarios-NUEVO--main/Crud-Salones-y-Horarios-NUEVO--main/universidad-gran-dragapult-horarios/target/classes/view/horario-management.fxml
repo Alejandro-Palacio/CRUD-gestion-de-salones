@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.HorarioController"
+      spacing="20"
+      stylesheets="@/style.css"
+      styleClass="root"
+      prefWidth="1000" prefHeight="650">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gestión de Horarios - Universidad Gran Dragapult"
+           styleClass="label-title"/>
+
+    <HBox spacing="20">
+
+        <!-- FORMULARIO -->
+        <VBox spacing="10" prefWidth="350" styleClass="card">
+
+            <Label text="Configurar horario"/>
+
+            <Label text="Día:"/>
+            <ComboBox fx:id="diaComboBox" promptText="Seleccionar día"/>
+
+            <Label text="Hora inicio:"/>
+            <ComboBox fx:id="horaInicioComboBox" promptText="Ej: 08:00"/>
+
+            <Label text="Hora fin:"/>
+            <ComboBox fx:id="horaFinComboBox" promptText="Ej: 10:00"/>
+
+            <Label text="Salón:"/>
+            <ComboBox fx:id="salonComboBox" promptText="Seleccionar salón"/>
+
+            <Label text="Grupo:"/>
+            <ComboBox fx:id="grupoComboBox" promptText="Seleccionar grupo"/>
+
+            <Label text="Materia:"/>
+            <ComboBox fx:id="materiaComboBox" promptText="Seleccionar materia"/>
+
+            <Label text="Cantidad de estudiantes:"/>
+            <TextField fx:id="cantidadEstudiantesField" promptText="Ej: 30"/>
+
+            <!-- BOTONES SOLO ICONO + TOOLTIP -->
+            <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+
+                <Button onAction="#handleAgregarHorario"
+                        styleClass="btn-success"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="✅"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Agregar horario"/>
+                    </tooltip>
+                </Button>
+
+                <Button onAction="#handleActualizarHorario"
+                        styleClass="btn-primary"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="🔄"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Actualizar horario seleccionado"/>
+                    </tooltip>
+                </Button>
+
+                <Button onAction="#handleEliminarHorario"
+                        styleClass="btn-danger"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="🗑️"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Eliminar horario seleccionado"/>
+                    </tooltip>
+                </Button>
+
+                <Button onAction="#handleLimpiar"
+                        styleClass="btn-secondary"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="🧽"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Limpiar formulario"/>
+                    </tooltip>
+                </Button>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- TABLA -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="card">
+
+            <Label text="Horarios registrados"/>
+
+            <TableView fx:id="horarioTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDia" text="Día" prefWidth="90"/>
+                    <TableColumn fx:id="colHoraInicio" text="Inicio" prefWidth="80"/>
+                    <TableColumn fx:id="colHoraFin" text="Fin" prefWidth="80"/>
+                    <TableColumn fx:id="colSalon" text="Salón" prefWidth="180"/>
+                    <TableColumn fx:id="colGrupo" text="Grupo" prefWidth="150"/>
+                    <TableColumn fx:id="colMateria" text="Materia" prefWidth="180"/>
+                    <TableColumn fx:id="colEstudiantes" text="# Estudiantes" prefWidth="110"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+
+    </HBox>
+</VBox>

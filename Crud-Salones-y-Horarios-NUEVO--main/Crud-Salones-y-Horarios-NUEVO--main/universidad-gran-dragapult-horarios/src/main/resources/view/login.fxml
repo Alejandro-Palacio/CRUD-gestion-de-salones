@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/11.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.LoginController"
+           stylesheets="@/style.css"
+           styleClass="root">
+
+    <!-- CONTENEDOR PRINCIPAL CENTRADO -->
+    <children>
+        <VBox alignment="CENTER" spacing="16">
+
+            <!-- TÍTULO INSTITUCIONAL -->
+            <Label text="Universidad Gran Dragapult"
+                   styleClass="label-title">
+                <font>
+                    <Font size="24.0"/>
+                </font>
+            </Label>
+
+            <Label text="Señor de los Contadores"/>
+            <Label text="Quindío, Colombia" style="-fx-text-fill: #7F8C8D;"/>
+
+            <!-- TARJETA LOGIN -->
+            <VBox spacing="12" prefWidth="360" styleClass="card">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="Inicio de Sesión"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                <!-- USUARIO -->
+                <Label text="Usuario:"/>
+                <TextField fx:id="usernameField"
+                           promptText="Ingrese su usuario"/>
+
+                <!-- CONTRASEÑA -->
+                <Label text="Contraseña:"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="Ingrese su contraseña"
+                               onAction="#handleLogin"/>
+
+                <!-- BOTÓN LOGIN -->
+                <Button text="Iniciar Sesión"
+                        onAction="#handleLogin"
+                        maxWidth="Infinity"
+                        styleClass="btn-primary"/>
+
+            </VBox>
+
+        </VBox>
+    </children>
+</StackPane>

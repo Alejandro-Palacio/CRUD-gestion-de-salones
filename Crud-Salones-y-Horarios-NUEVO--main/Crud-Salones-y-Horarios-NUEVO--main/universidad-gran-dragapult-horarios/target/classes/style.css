@@ -1,0 +1,103 @@
+/* =========================
+   🎓 UNIVERSIDAD MODERNA UI
+   ========================= */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-background-color: #F4F6F9;
+}
+
+/* ----------- TITULOS ----------- */
+.label {
+    -fx-text-fill: #2C3E50;
+}
+
+.label-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* ----------- TARJETAS ----------- */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 12, 0, 0, 6);
+}
+
+/* ----------- INPUTS ----------- */
+.text-field,
+.combo-box {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-background-color: white;
+    -fx-border-color: #CCD1D9;
+    -fx-border-width: 1px;
+    -fx-padding: 8px;
+}
+
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #3498DB;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.25), 8, 0, 0, 0);
+}
+
+/* ----------- BOTONES BASE ----------- */
+.button {
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-radius: 10px;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6, 0, 0, 2);
+}
+
+/* ----------- BOTONES COLORES ----------- */
+.btn-success { -fx-background-color: #27AE60; }
+.btn-success:hover { -fx-background-color: #219150; }
+
+.btn-primary { -fx-background-color: #3498DB; }
+.btn-primary:hover { -fx-background-color: #2E86C1; }
+
+.btn-danger { -fx-background-color: #E74C3C; }
+.btn-danger:hover { -fx-background-color: #CB4335; }
+
+.btn-secondary { -fx-background-color: #95A5A6; }
+.btn-secondary:hover { -fx-background-color: #7F8C8D; }
+
+/* ----------- TABLA ----------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.12), 12, 0, 0, 6);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #2C3E50;
+    -fx-background-radius: 14px 14px 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd { -fx-background-color: #F8F9F9; }
+.table-row-cell:selected { -fx-background-color: #D6EAF8; }
+
+/* ----------- ALERTAS ----------- */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #2C3E50;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/11.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.AdminController"
+           stylesheets="@/style.css"
+           styleClass="root">
+
+    <children>
+
+        <VBox alignment="CENTER" spacing="20">
+
+            <!-- ENCABEZADO INSTITUCIONAL -->
+            <VBox alignment="CENTER" spacing="6">
+                <Label text="Universidad Gran Dragapult"
+                       styleClass="label-title">
+                    <font>
+                        <Font size="24.0"/>
+                    </font>
+                </Label>
+                <Label text="Señor de los Contadores"/>
+                <Label text="Quindío, Colombia" style="-fx-text-fill: #7F8C8D;"/>
+            </VBox>
+
+            <!-- TARJETA PRINCIPAL -->
+            <VBox spacing="25" alignment="CENTER" prefWidth="420" styleClass="card">
+                <padding>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
+                </padding>
+
+                <Label text="Dashboard Administrativo"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                <!-- BOTONES DEL MENÚ -->
+                <Button text="🏫  Gestión de Salones"
+                        onAction="#handleGestionSalones"
+                        maxWidth="Infinity"
+                        styleClass="btn-primary"/>
+
+                <Button text="🗓️  Gestión de Horarios"
+                        onAction="#handleGestionHorarios"
+                        maxWidth="Infinity"
+                        styleClass="btn-success"/>
+
+                <Separator/>
+
+                <Button fx:id="btnCerrarSesion"
+                        text="🚪  Cerrar Sesión"
+                        onAction="#handleCerrarSesion"
+                        maxWidth="Infinity"
+                        styleClass="btn-danger"/>
+
+            </VBox>
+
+        </VBox>
+
+    </children>
+
+</StackPane>

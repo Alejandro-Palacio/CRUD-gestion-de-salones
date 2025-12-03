@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.SalonController"
+      spacing="20"
+      stylesheets="@/style.css"
+      styleClass="root"
+      prefWidth="950" prefHeight="650">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gestión de Salones - Universidad Gran Dragapult"
+           styleClass="label-title"/>
+
+    <HBox spacing="20">
+
+        <!-- FORMULARIO -->
+        <VBox spacing="12" prefWidth="320" styleClass="card">
+
+            <Label text="Datos del Salón"/>
+
+            <TextField fx:id="nombreField" promptText="Nombre"/>
+
+            <TextField fx:id="capacidadField" promptText="Capacidad"/>
+
+            <ComboBox fx:id="tipoComboBox" promptText="Tipo"/>
+
+            <ComboBox fx:id="flujoAireComboBox" promptText="Flujo de aire"/>
+
+            <TextField fx:id="utileriaField" promptText="Utilería"/>
+
+            <TextField fx:id="cantidadUtileriaField" promptText="Cantidad utilería"/>
+
+            <!-- BOTONES SOLO ICONO + TOOLTIP -->
+            <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+
+                <Button onAction="#handleAgregarSalon"
+                        styleClass="btn-success"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="✅"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Agregar salón"/>
+                    </tooltip>
+                </Button>
+
+                <Button onAction="#handleActualizarSalon"
+                        styleClass="btn-primary"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="🔄"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Actualizar salón seleccionado"/>
+                    </tooltip>
+                </Button>
+
+                <Button onAction="#handleEliminarSalon"
+                        styleClass="btn-danger"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="🗑️"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Eliminar salón seleccionado"/>
+                    </tooltip>
+                </Button>
+
+                <Button onAction="#handleLimpiar"
+                        styleClass="btn-secondary"
+                        prefWidth="48" prefHeight="32">
+                    <graphic>
+                        <Label text="🧽"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Limpiar formulario"/>
+                    </tooltip>
+                </Button>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- TABLA -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="card">
+            <Label text="Salones registrados"/>
+            <TableView fx:id="salonTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                    <TableColumn fx:id="colCapacidad" text="Capacidad" prefWidth="80"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                    <TableColumn fx:id="colUtileria" text="Utilería" prefWidth="150"/>
+                    <TableColumn fx:id="colFlujoAire" text="Flujo" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </HBox>
+</VBox>
